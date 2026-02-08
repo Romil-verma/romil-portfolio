@@ -33,7 +33,7 @@ Welcome to the personal portfolio website of **Romil Verma**, a B.Tech CSE (AI &
 ## 🚀 How to Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/RomilPortfolio.git
+   git clone https://github.com/Romil-verma/romil-portfolio.git
    ```
 2. Navigate to the project directory:
    ```bash
