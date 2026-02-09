@@ -46,6 +46,17 @@ document.addEventListener("DOMContentLoaded", function () {
   revealElements.forEach(function (el) {
     revealObserver.observe(el);
   });
+  
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      revealElements.forEach(function (el) {
+        if (!el.classList.contains("active")) {
+          el.classList.add("active");
+        }
+      });
+      document.documentElement.classList.add("reveal-fallback");
+    }, 1000);
+  });
 
   // Project Description Toggle
   var descButtons = document.querySelectorAll(".btn-toggle-desc");
@@ -175,4 +186,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+  
+
 });

@@ -1052,3 +1052,9 @@ section {
     height: 28px;
   }
 }
+
+/* Fallback: force reveal elements visible if animation fails */
+html.reveal-fallback .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}

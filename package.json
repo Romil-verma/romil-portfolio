@@ -1,0 +1,23 @@
+{
+  "name": "romilportfolio",
+  "version": "1.0.0",
+  "description": "Welcome to the personal portfolio website of **Romil Verma**, a B.Tech CSE (AI & ML) student and aspiring software engineer.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Romil-verma/romil-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Romil-verma/romil-portfolio/issues"
+  },
+  "homepage": "https://github.com/Romil-verma/romil-portfolio#readme",
+  "dependencies": {
+    "vercel": "^50.13.2"
+  }
+}
