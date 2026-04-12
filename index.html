@@ -49,12 +49,12 @@
                 I am a B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Lovely Professional University. I focus on building practical solutions, strengthening core computer science fundamentals, and solving complex problems.
               </p>
               <div class="hero-actions">
-                <a id="resume-download" class="btn primary glow-effect" href="assets/resume/romil-verma-resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
+                <a id="resume-download" class="btn primary glow-effect" href="assets/resume/Romil Verma CV.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
                 <a class="btn secondary" href="#contact">Contact Me</a>
               </div>
             </div>
             <div class="hero-image reveal delay-200">
-              <img src="assets/images/profile.jpg" alt="Romil Verma" width="200" height="200">
+              <img src="assets/images/WhatsApp Image 2026-04-07 at 01.29.17.jpeg" alt="Romil Verma">
             </div>
           </div>
         </div>
@@ -492,9 +492,18 @@
             Open to internships and software engineering roles.
           </p>
           <div class="footer-links">
-            <a class="footer-link" href="mailto:romilverma269@gmail.com">Gmail</a>
-            <a class="footer-link" href="https://www.linkedin.com/in/romil-verma-81a45629a/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="footer-link" href="https://github.com/Romil-verma" target="_blank" rel="noopener">GitHub</a>
+            <a class="footer-link" href="mailto:romilverma269@gmail.com">
+              <i class="fa-solid fa-envelope"></i> Gmail
+            </a>
+            <a class="footer-link" href="https://www.linkedin.com/in/romil-verma-81a45629a/" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a class="footer-link" href="https://github.com/Romil-verma" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a class="footer-link" href="https://wa.me/918808722913?text=Hi%20Romil,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
           </div>
           <div class="copyright">
             <span>© <span id="year"></span> Romil Verma. All Rights Reserved.</span>
@@ -517,5 +526,132 @@
       </div>
       <div id="search-status" class="search-status"></div>
     </div>
+<!-- ==================== MODERN KEYWORD-BASED CHATBOT ==================== -->
+<div id="chat-bubble" onclick="toggleChat()" aria-label="Open Chat">🤖</div>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <span>Chat with Romil's Assistant</span>
+    <div class="chat-header-actions">
+      <button onclick="clearChat()" class="header-btn" title="Clear Chat">⟳</button>
+      <button onclick="toggleChat()" class="header-btn close-btn">✕</button>
+    </div>
+  </div>
+  <div id="messages"></div>
+  <div id="suggestions" class="suggestions">
+    <button onclick="quickReply('Who are you?')">Who are you?</button>
+    <button onclick="quickReply('Skills')">Skills</button>
+    <button onclick="quickReply('Projects')">Projects</button>
+    <button onclick="quickReply('Contact')">Contact</button>
+  </div>
+  <div class="input-area">
+    <input id="user-input" type="text" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()" class="send-btn" aria-label="Send Message">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+/**
+ * KEYWORD-BASED CHATBOT LOGIC
+ * Simple, fast, and no API required.
+ */
+const RESPONSES = {
+  name: "Hi! I'm Romil Verma, a B.Tech student specializing in AI & ML at Lovely Professional University. I'm an aspiring software engineer passionate about solving complex problems.",
+  skills: "I specialize in Python, SQL, Machine Learning, and Data Science. I'm also proficient in C/C++, Java, and tools like Scikit-learn, Pandas, and NumPy.",
+  projects: "I've worked on several impactful projects, including a Student Productivity Classifier, an OS Simulation, and a Pizza Sales Analysis dashboard. Check out the 'Projects' section above for more details!",
+  contact: `You can reach me through these channels:
+            <div class="chat-contact-links">
+              <a href="mailto:romilverma269@gmail.com" class="chat-contact-btn"><i class="fa-solid fa-envelope"></i> Email</a>
+              <a href="https://www.linkedin.com/in/romil-verma-81a45629a/" target="_blank" class="chat-contact-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+              <a href="https://wa.me/918808722913" target="_blank" class="chat-contact-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>`,
+  default: "I'm not sure I understand that. You can ask me about my skills, projects, or use 'Contact' to get my details!"
+};
+
+function toggleChat() {
+  const win = document.getElementById('chat-window');
+  const currentDisplay = window.getComputedStyle(win).display;
+  win.style.display = (currentDisplay === 'none') ? 'flex' : 'none';
+  
+  if (win.style.display === 'flex' && document.getElementById('messages').children.length === 0) {
+    // Welcome message
+    setTimeout(() => {
+      addMessage("Hi there! I'm Romil's virtual assistant. How can I help you today?", 'bot');
+    }, 300);
+  }
+}
+
+function addMessage(text, sender) {
+  const messagesContainer = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `message ${sender} reveal active`;
+  div.innerHTML = text; // Changed to innerHTML to support contact links
+  messagesContainer.appendChild(div);
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function getBotResponse(input) {
+  const query = input.toLowerCase();
+  
+  if (query.includes("who") || query.includes("name") || query.includes("about yourself")) {
+    return RESPONSES.name;
+  } else if (query.includes("skills") || query.includes("what can you do") || query.includes("knowledge")) {
+    return RESPONSES.skills;
+  } else if (query.includes("projects") || query.includes("work") || query.includes("portfolio")) {
+    return RESPONSES.projects;
+  } else if (query.includes("contact") || query.includes("email") || query.includes("linkedin") || query.includes("whatsapp")) {
+    return RESPONSES.contact;
+  } else {
+    return RESPONSES.default;
+  }
+}
+
+function sendMessage() {
+  const inputEl = document.getElementById('user-input');
+  const msg = inputEl.value.trim();
+  if (!msg) return;
+
+  // Add user message
+  addMessage(msg, 'user');
+  inputEl.value = '';
+
+  // Show typing indicator
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'message bot typing';
+  typingDiv.textContent = 'Assistant is typing...';
+  typingDiv.id = 'typing-indicator';
+  document.getElementById('messages').appendChild(typingDiv);
+  
+  // Bot response with small delay for realism
+  setTimeout(() => {
+    document.getElementById('typing-indicator').remove();
+    const response = getBotResponse(msg);
+    addMessage(response, 'bot');
+  }, 600);
+}
+
+function quickReply(text) {
+  document.getElementById('user-input').value = text;
+  sendMessage();
+}
+
+function clearChat() {
+  document.getElementById('messages').innerHTML = '';
+  addMessage("Chat cleared. How else can I help you?", 'bot');
+}
+
+// Auto-open after 5 seconds if not seen before
+window.addEventListener('load', () => {
+  if (!localStorage.getItem('chatBotOpened')) {
+    setTimeout(() => {
+      toggleChat();
+      localStorage.setItem('chatBotOpened', 'true');
+    }, 5000);
+  }
+});
+</script>
+<!-- ==================== END MODERN CHATBOT ==================== -->
   </body>
 </html>

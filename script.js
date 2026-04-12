@@ -187,5 +187,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   
+  // Ripple Effect
+  const buttons = document.querySelectorAll('.btn, .cert-btn, .skill-tag, .btn-toggle-desc, .search-btn, .menu-toggle, #chat-bubble, .whatsapp-float, .suggestions button, .footer-link, .header-btn, .input-area button, .chat-contact-btn');
+  
+  buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      const x = e.clientX - e.target.getBoundingClientRect().left;
+      const y = e.clientY - e.target.getBoundingClientRect().top;
+      
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      
+      this.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    });
+  });
 
 });
